@@ -1,0 +1,1788 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+>
+
+<title>Abadi</title>
+
+<style>
+
+/* =====================================================
+   RESET
+===================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* =====================================================
+   BODY
+===================================================== */
+
+html,
+body {
+
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+
+    font-family:
+        "Courier New",
+        monospace;
+
+    background: #000;
+
+}
+
+
+/* =====================================================
+   SCENE
+===================================================== */
+
+.scene {
+
+    position: fixed;
+
+    inset: 0;
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            to bottom,
+            #17152f 0%,
+            #40345d 28%,
+            #c36b70 58%,
+            #f09a68 76%,
+            #f6bd76 100%
+        );
+
+    transition:
+        background 4s ease;
+
+}
+
+
+/* =====================================================
+   MATAHARI
+===================================================== */
+
+.sun {
+
+    position: absolute;
+
+    left: 50%;
+
+    top: 25%;
+
+    width: 105px;
+
+    height: 105px;
+
+    transform:
+        translate(-50%, -50%);
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            #fff9d7 0%,
+            #ffd88a 45%,
+            #f39b61 75%,
+            rgba(243,155,97,0) 76%
+        );
+
+    filter:
+        blur(.2px);
+
+    box-shadow:
+
+        0 0 25px
+        rgba(255,210,130,.8),
+
+        0 0 70px
+        rgba(255,180,100,.45),
+
+        0 0 130px
+        rgba(255,150,100,.25);
+
+    transition:
+
+        top 70s
+        cubic-bezier(.55,0,.45,1),
+
+        opacity 12s ease,
+
+        transform 40s ease;
+
+}
+
+
+/* =====================================================
+   SUN GLOW
+===================================================== */
+
+.sun::before {
+
+    content: "";
+
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    width: 190px;
+    height: 190px;
+
+    transform:
+        translate(-50%, -50%);
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(255,200,120,.35),
+            rgba(255,170,100,.12) 40%,
+            transparent 70%
+        );
+
+    z-index: -1;
+
+}
+
+
+/* =====================================================
+   SAAT SENJA TURUN
+===================================================== */
+
+.scene.sunset .sun {
+
+    top: 72%;
+
+    transform:
+        translate(-50%, -50%)
+        scale(.9);
+
+}
+
+
+/* =====================================================
+   AWAN
+===================================================== */
+
+.cloud {
+
+    position: absolute;
+
+    width: 180px;
+
+    height: 45px;
+
+    border-radius: 50px;
+
+    background:
+        rgba(255,255,255,.08);
+
+    filter:
+        blur(5px);
+
+    opacity: .7;
+
+    animation:
+        cloudMove
+        35s
+        linear
+        infinite;
+
+}
+
+
+.cloud::before,
+.cloud::after {
+
+    content: "";
+
+    position: absolute;
+
+    border-radius: 50%;
+
+    background:
+        inherit;
+
+}
+
+
+.cloud::before {
+
+    width: 75px;
+
+    height: 75px;
+
+    left: 30px;
+
+    bottom: 5px;
+
+}
+
+
+.cloud::after {
+
+    width: 95px;
+
+    height: 95px;
+
+    right: 20px;
+
+    bottom: 0;
+
+}
+
+
+.cloud1 {
+
+    top: 18%;
+
+    left: -220px;
+
+}
+
+
+.cloud2 {
+
+    top: 32%;
+
+    left: -350px;
+
+    transform:
+        scale(.7);
+
+    animation-duration: 48s;
+
+    animation-delay: 8s;
+
+}
+
+
+.cloud3 {
+
+    top: 45%;
+
+    left: -280px;
+
+    transform:
+        scale(.5);
+
+    opacity: .4;
+
+    animation-duration: 55s;
+
+    animation-delay: 15s;
+
+}
+
+
+@keyframes cloudMove {
+
+    from {
+
+        margin-left: 0;
+
+    }
+
+    to {
+
+        margin-left: 140vw;
+
+    }
+
+}
+
+
+/* =====================================================
+   LAUT
+===================================================== */
+
+.ocean {
+
+    position: absolute;
+
+    left: 0;
+    right: 0;
+
+    bottom: 0;
+
+    height: 35%;
+
+    background:
+        linear-gradient(
+            to bottom,
+            rgba(27,38,58,.75),
+            #0a111c
+        );
+
+    overflow: hidden;
+
+}
+
+
+/* =====================================================
+   HORIZON
+===================================================== */
+
+.horizon {
+
+    position: absolute;
+
+    left: 0;
+    right: 0;
+
+    top: 0;
+
+    height: 2px;
+
+    background:
+        rgba(255,210,150,.35);
+
+    box-shadow:
+        0 0 15px
+        rgba(255,180,120,.25);
+
+}
+
+
+/* =====================================================
+   GELOMBANG
+===================================================== */
+
+.wave {
+
+    position: absolute;
+
+    left: -10%;
+
+    width: 120%;
+
+    height: 35px;
+
+    border-radius: 50%;
+
+    border-top:
+        1px solid
+        rgba(255,255,255,.15);
+
+    opacity: .5;
+
+    animation:
+        waveMove
+        7s
+        ease-in-out
+        infinite;
+
+}
+
+
+.wave1 {
+
+    top: 15%;
+
+}
+
+
+.wave2 {
+
+    top: 30%;
+
+    animation-delay: 1.5s;
+
+    opacity: .35;
+
+}
+
+
+.wave3 {
+
+    top: 48%;
+
+    animation-delay: 3s;
+
+    opacity: .25;
+
+}
+
+
+.wave4 {
+
+    top: 70%;
+
+    animation-delay: 4.5s;
+
+    opacity: .2;
+
+}
+
+
+@keyframes waveMove {
+
+    0%,
+    100% {
+
+        transform:
+            translateX(-3%)
+            scaleY(.8);
+
+    }
+
+    50% {
+
+        transform:
+            translateX(3%)
+            scaleY(1.2);
+
+    }
+
+}
+
+
+/* =====================================================
+   PANTULAN MATAHARI
+===================================================== */
+
+.reflection {
+
+    position: absolute;
+
+    left: 50%;
+
+    top: 4%;
+
+    width: 150px;
+
+    height: 80%;
+
+    transform:
+        translateX(-50%);
+
+    background:
+        linear-gradient(
+            to bottom,
+            rgba(255,210,130,.35),
+            rgba(255,180,100,.12),
+            transparent
+        );
+
+    filter:
+        blur(10px);
+
+    opacity: .7;
+
+    transition:
+        opacity 4s ease;
+
+}
+
+
+/* =====================================================
+   BINTANG
+===================================================== */
+
+.stars {
+
+    position: absolute;
+
+    inset: 0;
+
+    opacity: 0;
+
+}
+
+
+.star {
+
+    position: absolute;
+
+    width: 2px;
+
+    height: 2px;
+
+    border-radius: 50%;
+
+    background: white;
+
+    box-shadow:
+        0 0 6px
+        rgba(255,255,255,.8);
+
+}
+
+
+/* =====================================================
+   BURUNG
+===================================================== */
+
+.bird {
+
+    position: absolute;
+
+    width: 25px;
+
+    height: 10px;
+
+    opacity: .45;
+
+    animation:
+        birdFly
+        18s
+        linear
+        infinite;
+
+}
+
+
+.bird::before,
+.bird::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 13px;
+
+    height: 6px;
+
+    border-top:
+        1.5px solid
+        rgba(0,0,0,.7);
+
+    border-radius:
+        50%;
+
+}
+
+
+.bird::before {
+
+    left: 0;
+
+    transform:
+        rotate(15deg);
+
+}
+
+
+.bird::after {
+
+    right: 0;
+
+    transform:
+        rotate(-15deg);
+
+}
+
+
+.bird1 {
+
+    top: 35%;
+
+    left: -40px;
+
+}
+
+
+.bird2 {
+
+    top: 43%;
+
+    left: -100px;
+
+    transform:
+        scale(.7);
+
+    animation-delay:
+        6s;
+
+}
+
+
+@keyframes birdFly {
+
+    from {
+
+        transform:
+            translateX(0)
+            translateY(0);
+
+    }
+
+    to {
+
+        transform:
+            translateX(120vw)
+            translateY(-30px);
+
+    }
+
+}
+
+
+/* =====================================================
+   SILUET DARATAN
+===================================================== */
+
+.land {
+
+    position: absolute;
+
+    left: 0;
+    right: 0;
+
+    bottom: 25%;
+
+    height: 12%;
+
+    background:
+        #070a0e;
+
+    clip-path:
+        polygon(
+            0 100%,
+            0 55%,
+            8% 48%,
+            15% 60%,
+            22% 42%,
+            28% 58%,
+            36% 45%,
+            43% 62%,
+            50% 50%,
+            58% 65%,
+            66% 45%,
+            74% 58%,
+            82% 40%,
+            90% 55%,
+            100% 45%,
+            100% 100%
+        );
+
+}
+
+
+/* =====================================================
+   POHON
+===================================================== */
+
+.tree {
+
+    position: absolute;
+
+    bottom: 25%;
+
+    width: 9px;
+
+    height: 75px;
+
+    background: #05070a;
+
+}
+
+
+.tree::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 70px;
+
+    height: 70px;
+
+    left: -30px;
+
+    top: -45px;
+
+    border-radius: 50%;
+
+    background: #05070a;
+
+}
+
+
+.tree1 {
+
+    left: 8%;
+
+    height: 90px;
+
+}
+
+
+.tree2 {
+
+    right: 12%;
+
+    height: 65px;
+
+}
+
+
+/* =====================================================
+   CONTENT
+===================================================== */
+
+.content {
+
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 20;
+
+    pointer-events: none;
+
+}
+
+
+/* =====================================================
+   JUDUL
+===================================================== */
+
+.heading {
+
+    position: absolute;
+
+    top: 12%;
+
+    left: 50%;
+
+    transform:
+        translateX(-50%);
+
+    text-align: center;
+
+    color: white;
+
+    text-shadow:
+        0 2px 15px
+        rgba(0,0,0,.25);
+
+}
+
+
+.heading h1 {
+
+    font-family:
+        Georgia,
+        serif;
+
+    font-size: 40px;
+
+    font-weight: 400;
+
+    letter-spacing: 10px;
+
+}
+
+
+.heading p {
+
+    margin-top: 10px;
+
+    font-size: 14px;
+
+    letter-spacing: 4px;
+
+    color:
+        rgba(255,255,255,.7);
+
+}
+
+
+/* =====================================================
+   LIRIK
+===================================================== */
+
+.quote {
+
+    position: absolute;
+
+    left: 50%;
+
+    top: 57%;
+
+    transform:
+        translate(-50%, -50%);
+
+    width: 85%;
+
+    max-width: 600px;
+
+    text-align: center;
+
+    color: white;
+
+    text-shadow:
+        0 2px 12px
+        rgba(0,0,0,.35);
+
+}
+
+
+.quote p {
+
+    font-family:
+        Georgia,
+        serif;
+
+    font-size: 28px;
+
+    line-height: 1.7;
+
+    font-style: italic;
+
+    min-height: 70px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    transition:
+        opacity .45s ease,
+        transform .45s ease;
+
+}
+
+
+.quote span {
+
+    display: block;
+
+    margin-top: 45px;
+
+    font-family:
+        "Courier New",
+        monospace;
+
+    font-size: 15px;
+  
+    font-weight: 800;
+
+    letter-spacing: 2px;
+
+    opacity: .65;
+
+}
+
+
+/* =====================================================
+   MUSIC PLAYER
+===================================================== */
+
+.player {
+
+    position: absolute;
+
+    bottom: 30px;
+
+    left: 50%;
+
+    transform:
+        translateX(-50%);
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding:
+        9px 15px;
+
+    border:
+        1px solid
+        rgba(255,255,255,.3);
+
+    border-radius: 30px;
+
+    background:
+        rgba(0,0,0,.25);
+
+    backdrop-filter:
+        blur(10px);
+
+    pointer-events: auto;
+
+}
+
+
+.player button {
+
+    border: none;
+
+    background: transparent;
+
+    color: white;
+
+    font-family:
+        "Courier New",
+        monospace;
+
+    font-size: 11px;
+
+    cursor: pointer;
+
+}
+
+
+.time {
+
+    font-size: 10px;
+
+    color:
+        rgba(255,255,255,.65);
+
+    min-width: 80px;
+
+    text-align: center;
+
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media(max-width:500px) {
+
+    .sun {
+
+        width: 80px;
+
+        height: 80px;
+
+    }
+
+
+    .heading {
+
+        top: 11%;
+
+    }
+
+
+    .heading h1 {
+
+        font-size: 25px;
+
+        letter-spacing: 7px;
+
+    }
+
+
+    .heading p {
+
+        font-size: 7px;
+
+        letter-spacing: 3px;
+
+    }
+
+
+    .quote {
+
+        top: 57%;
+
+        width: 90%;
+
+    }
+
+
+    .quote p {
+
+        font-size: 16px;
+
+        line-height: 1.7;
+
+    }
+
+
+    .tree {
+
+        transform:
+            scale(.75);
+
+        transform-origin:
+            bottom;
+
+    }
+
+
+    .player {
+
+        bottom: 18px;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+<div
+    class="scene"
+    id="scene"
+>
+
+
+    <!-- =================================================
+         BINTANG
+    ================================================== -->
+
+    <div class="stars">
+
+        <span
+            class="star"
+            style="left:12%;top:15%;"
+        ></span>
+
+        <span
+            class="star"
+            style="left:25%;top:22%;"
+        ></span>
+
+        <span
+            class="star"
+            style="left:38%;top:12%;"
+        ></span>
+
+        <span
+            class="star"
+            style="left:52%;top:18%;"
+        ></span>
+
+        <span
+            class="star"
+            style="left:67%;top:10%;"
+        ></span>
+
+        <span
+            class="star"
+            style="left:79%;top:25%;"
+        ></span>
+
+        <span
+            class="star"
+            style="left:90%;top:14%;"
+        ></span>
+
+    </div>
+
+
+    <!-- =================================================
+         AWAN
+    ================================================== -->
+
+    <div class="cloud cloud1"></div>
+
+    <div class="cloud cloud2"></div>
+
+    <div class="cloud cloud3"></div>
+
+
+    <!-- =================================================
+         MATAHARI
+    ================================================== -->
+
+    <div class="sun"></div>
+
+
+    <!-- =================================================
+         LAUT
+    ================================================== -->
+
+    <div class="ocean">
+
+        <div class="horizon"></div>
+
+        <div class="reflection"></div>
+
+        <div class="wave wave1"></div>
+
+        <div class="wave wave2"></div>
+
+        <div class="wave wave3"></div>
+
+        <div class="wave wave4"></div>
+
+    </div>
+
+
+    <!-- =================================================
+         DARATAN
+    ================================================== -->
+
+    <div class="land"></div>
+
+    <div class="tree tree1"></div>
+
+    <div class="tree tree2"></div>
+
+
+    <!-- =================================================
+         BURUNG
+    ================================================== -->
+
+    <div class="bird bird1"></div>
+
+    <div class="bird bird2"></div>
+
+
+    <!-- =================================================
+         CONTENT
+    ================================================== -->
+
+    <div class="content">
+
+
+        <div class="heading">
+
+            <h1>
+                ABADI
+            </h1>
+
+            <p>
+                Indo versi
+            </p>
+
+        </div>
+
+
+        <!-- =================================================
+             LIRIK SATU PER SATU
+        ================================================== -->
+
+        <div class="quote">
+
+            <p id="lyricText">
+                Tak akan berganti,
+            </p>
+
+            <span>
+                — senja yang tak pernah benar-benar pergi
+            </span>
+
+        </div>
+
+
+        <!-- =================================================
+             MUSIC PLAYER
+        ================================================== -->
+
+        <div class="player">
+
+            <button
+                id="playButton"
+                onclick="toggleMusic()"
+            >
+                ▶ PLAY
+            </button>
+
+            <div
+                class="time"
+                id="time"
+            >
+                00:00 / 00:00
+            </div>
+
+        </div>
+
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     AUDIO
+===================================================== -->
+
+<audio
+    id="music"
+    preload="auto"
+>
+
+    <source
+        src="Abadi.mp3"
+        type="audio/mpeg"
+    >
+
+</audio>
+<script>
+
+/* =====================================================
+   AUDIO
+===================================================== */
+
+const music =
+    document.getElementById("music");
+
+const playButton =
+    document.getElementById("playButton");
+
+const timeDisplay =
+    document.getElementById("time");
+
+const lyricText =
+    document.getElementById("lyricText");
+
+const scene =
+    document.getElementById("scene");
+
+
+/* =====================================================
+   LIRIK
+===================================================== */
+
+/*
+   Lirik ditampilkan SATU PER SATU.
+
+   Angka pertama = waktu mulai lirik
+   dalam detik.
+
+   Kalau timing audio kamu berbeda,
+   angka di bawah bisa disesuaikan.
+*/
+
+const lyrics = [
+
+    {
+        time: 0,
+        text: "Tak akan berganti,"
+    },
+
+    {
+        time: 3,
+        text: "Dia—"
+    },
+
+    {
+        time: 4,
+        text: "Dan biar pun kita hilang"
+    },
+
+    {
+        time: 10,
+        text: "Tak lagi bersama"
+    },
+
+    {
+        time: 14,
+        text: "Tak lagi bercinta"
+    },
+
+    {
+        time: 17,
+        text: "Berdua"
+    },
+
+    {
+        time: 19,
+        text: "Masih saja kupandang wajahnya yang hilang"
+    },
+
+    {
+        time: 26,
+        text: "Tak akan berganti,"
+    },
+
+    {
+        time: 31,
+        text: "Dia abadi"
+    },
+
+    {
+        time: 37,
+        text: "Abadi"
+    },
+
+    {
+        time: 43,
+        text: "Untuk selamanya,"
+    },
+
+    {
+        time: 46,
+        text: "Abadi"
+    },
+
+    {
+        time: 51,
+        text: "Abadi"
+    }
+
+];
+
+
+/* =====================================================
+   VARIABEL LIRIK
+===================================================== */
+
+let currentLyric =
+    -1;
+
+
+/* =====================================================
+   GANTI LIRIK
+===================================================== */
+
+function changeLyric(
+    text
+) {
+
+    /*
+       Fade out
+    */
+
+    lyricText.style.opacity = "0";
+
+    lyricText.style.transform =
+        "translateY(8px)";
+
+
+    setTimeout(
+        function() {
+
+            lyricText.textContent =
+                text;
+
+
+            /*
+               Fade in
+            */
+
+            lyricText.style.opacity =
+                "1";
+
+            lyricText.style.transform =
+                "translateY(0)";
+
+        },
+        300
+    );
+
+}
+
+
+/* =====================================================
+   PLAY / PAUSE
+===================================================== */
+
+function toggleMusic() {
+
+    if (
+        music.paused
+    ) {
+
+        music.play()
+
+        .then(
+            function() {
+
+                playButton.innerHTML =
+                    "♫ PLAYING";
+
+            }
+        )
+
+        .catch(
+            function(error) {
+
+                console.log(error);
+
+                alert(
+                    "Musik tidak bisa diputar. Pastikan file 'Abadi.mp3' berada satu folder dengan index.html."
+                );
+
+            }
+        );
+
+    }
+
+    else {
+
+        music.pause();
+
+        playButton.innerHTML =
+            "▶ PLAY";
+
+    }
+
+}
+
+
+/* =====================================================
+   UPDATE LIRIK
+===================================================== */
+
+music.addEventListener(
+    "timeupdate",
+    function() {
+
+        const currentTime =
+            music.currentTime;
+
+
+        let lyricIndex =
+            -1;
+
+
+        /*
+           Cari lirik yang sesuai
+           dengan waktu audio.
+        */
+
+        for (
+            let i = 0;
+            i < lyrics.length;
+            i++
+        ) {
+
+            if (
+                currentTime >=
+                lyrics[i].time
+            ) {
+
+                lyricIndex =
+                    i;
+
+            }
+
+        }
+
+
+        /*
+           Kalau lirik berubah,
+           tampilkan lirik baru.
+        */
+
+        if (
+            lyricIndex !==
+            currentLyric
+        ) {
+
+            currentLyric =
+                lyricIndex;
+
+
+            if (
+                lyricIndex >= 0
+            ) {
+
+                changeLyric(
+                    lyrics[
+                        lyricIndex
+                    ].text
+                );
+
+            }
+
+        }
+
+
+        updateTime();
+
+    }
+);
+
+
+/* =====================================================
+   FORMAT WAKTU
+===================================================== */
+
+function formatTime(
+    seconds
+) {
+
+    if (
+        isNaN(seconds)
+    ) {
+
+        return "00:00";
+
+    }
+
+
+    const minutes =
+        Math.floor(
+            seconds / 60
+        );
+
+
+    const secs =
+        Math.floor(
+            seconds % 60
+        );
+
+
+    return (
+
+        String(minutes)
+        .padStart(
+            2,
+            "0"
+        )
+
+        +
+
+        ":"
+
+        +
+
+        String(secs)
+        .padStart(
+            2,
+            "0"
+        )
+
+    );
+
+}
+
+
+/* =====================================================
+   UPDATE TIMER
+===================================================== */
+
+function updateTime() {
+
+    timeDisplay.textContent =
+
+        formatTime(
+            music.currentTime
+        )
+
+        +
+
+        " / "
+
+        +
+
+        formatTime(
+            music.duration
+        );
+
+}
+
+
+/* =====================================================
+   AUDIO READY
+===================================================== */
+
+music.addEventListener(
+    "loadedmetadata",
+    function() {
+
+        updateTime();
+
+    }
+);
+
+
+/* =====================================================
+   AUDIO PLAY
+===================================================== */
+
+music.addEventListener(
+    "play",
+    function() {
+
+        playButton.innerHTML =
+            "♫ PLAYING";
+
+    }
+);
+
+
+/* =====================================================
+   AUDIO PAUSE
+===================================================== */
+
+music.addEventListener(
+    "pause",
+    function() {
+
+        if (
+            !music.ended
+        ) {
+
+            playButton.innerHTML =
+                "▶ PLAY";
+
+        }
+
+    }
+);
+
+
+/* =====================================================
+   AUDIO SELESAI
+===================================================== */
+
+music.addEventListener(
+    "ended",
+    function() {
+
+        playButton.innerHTML =
+            "▶ PLAY";
+
+
+        currentLyric =
+            -1;
+
+
+        lyricText.style.opacity =
+            "0";
+
+
+        lyricText.style.transform =
+            "translateY(8px)";
+
+
+        setTimeout(
+            function() {
+
+                lyricText.textContent =
+                    "Tak akan berganti,";
+
+
+                lyricText.style.opacity =
+                    "1";
+
+
+                lyricText.style.transform =
+                    "translateY(0)";
+
+            },
+            500
+        );
+
+    }
+);
+
+
+/* =====================================================
+   EFEK SENJA TURUN
+===================================================== */
+
+/*
+   Matahari turun perlahan
+   setelah halaman dibuka.
+
+   Tidak masuk ke malam.
+*/
+
+window.addEventListener(
+    "load",
+    function() {
+
+        setTimeout(
+            function() {
+
+                scene.classList.add(
+                    "sunset"
+                );
+
+            },
+            4000
+        );
+
+    }
+);
+
+
+/* =====================================================
+   RESET SAAT AUDIO DI-RESTART
+===================================================== */
+
+music.addEventListener(
+    "timeupdate",
+    function() {
+
+        if (
+            music.currentTime < 0.5
+            &&
+            currentLyric !== -1
+        ) {
+
+            currentLyric =
+                -1;
+
+        }
+
+    }
+);
+
+
+/* =====================================================
+   TOUCH / MOBILE
+===================================================== */
+
+document.addEventListener(
+    "visibilitychange",
+    function() {
+
+        if (
+            document.hidden
+        ) {
+
+            /*
+               Tidak melakukan apa-apa.
+               Audio mengikuti aturan browser.
+            */
+
+        }
+
+    }
+);
+
+
+/* =====================================================
+   INITIAL STATE
+===================================================== */
+
+lyricText.style.opacity =
+    "1";
+
+lyricText.style.transform =
+    "translateY(0)";
+
+
+/* =====================================================
+   TIMER AWAL
+===================================================== */
+
+updateTime();
+
+              </script>
+
+
+
+</body>
+
+</html>
